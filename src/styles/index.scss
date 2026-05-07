@@ -1,0 +1,481 @@
+// Vue Math Editor - Global Styles
+// ========================================
+
+// Variables
+$primary-color: #2196f3;
+$primary-hover: #1976d2;
+$danger-color: #d32f2f;
+$border-color: #e0e0e0;
+$bg-light: #f8f9fa;
+$bg-gray: #f0f0f0;
+$text-dark: #333333;
+$text-gray: #666666;
+$text-light: #999999;
+
+// Mixins
+@mixin button-base {
+  padding: 8px 12px;
+  border: 1px solid #d0d0d0;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #f0f0f0;
+    border-color: #a0a0a0;
+  }
+
+  &:active {
+    background: #e0e0e0;
+  }
+}
+
+@mixin toolbar-base {
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px;
+  background: $bg-gray;
+  border-bottom: 1px solid $border-color;
+  flex-wrap: wrap;
+}
+
+// Container
+.math-editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+// Toolbar Styles
+.formula-toolbar,
+.toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: $bg-light;
+  border-bottom: 1px solid $border-color;
+  flex-wrap: wrap;
+
+  .toolbar-group {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .toolbar-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid #d0d0d0;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+
+    &:hover {
+      background: #f0f0f0;
+      border-color: #a0a0a0;
+    }
+
+    &:active {
+      background: #e0e0e0;
+    }
+
+    .icon {
+      font-size: 16px;
+    }
+
+    .text {
+      font-weight: 500;
+    }
+
+    &.danger {
+      color: $danger-color;
+      border-color: #ffcdd2;
+
+      &:hover {
+        background: #ffebee;
+      }
+    }
+  }
+}
+
+.format-toolbar {
+  @include toolbar-base;
+
+  .format-group {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .toolbar-divider {
+    width: 1px;
+    height: 24px;
+    background: #ccc;
+    margin: 0 4px;
+  }
+
+  .format-btn {
+    min-width: 32px;
+    height: 28px;
+    padding: 0 6px;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+
+    &:hover {
+      background: #e0e0e0;
+      border-color: #999;
+    }
+
+    &:active {
+      background: #d0d0d0;
+    }
+
+    .icon {
+      font-weight: bold;
+    }
+  }
+
+  .format-select {
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #fff;
+    cursor: pointer;
+
+    &:hover {
+      border-color: #999;
+    }
+  }
+}
+
+// Editor Styles
+.math-editor,
+.mixed-editor {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  font-size: 16px;
+  line-height: 1.8;
+  outline: none;
+  min-height: 300px;
+  background: #ffffff;
+  color: $text-dark;
+  position: relative;
+
+  &:focus {
+    background: #ffffff;
+  }
+
+  &:empty::before {
+    content: attr(data-placeholder);
+    color: $text-light;
+    pointer-events: none;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+  }
+
+  :deep(*) {
+    color: inherit;
+  }
+
+  :deep(strong) {
+    color: #000000;
+    font-weight: bold;
+  }
+
+  :deep(em) {
+    font-style: italic;
+  }
+
+  :deep(b),
+  :deep(strong) {
+    font-weight: bold;
+  }
+
+  :deep(i),
+  :deep(em) {
+    font-style: italic;
+  }
+
+  :deep(u) {
+    text-decoration: underline;
+  }
+
+  :deep(s),
+  :deep(strike) {
+    text-decoration: line-through;
+  }
+
+  :deep(ul),
+  :deep(ol) {
+    margin: 8px 0;
+    padding-left: 24px;
+  }
+
+  :deep(li) {
+    margin: 4px 0;
+  }
+
+  :deep(blockquote) {
+    border-left: 4px solid #ccc;
+    margin: 8px 0;
+    padding-left: 12px;
+    color: $text-gray;
+  }
+
+  :deep(.math-field-wrapper) {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 4px;
+    padding: 4px 8px;
+    background: #f5f5f5;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    z-index: 1;
+
+    &:hover {
+      background: #e3f2fd;
+      border-color: $primary-color;
+      box-shadow: 0 2px 4px rgba(33, 150, 243, 0.2);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    math-field {
+      border: none;
+      background: transparent;
+      padding: 0;
+      min-width: unset;
+      cursor: pointer;
+      pointer-events: none;
+    }
+  }
+}
+
+// Status Bar
+.statusbar {
+  display: flex;
+  gap: 20px;
+  padding: 8px 16px;
+  background: $bg-light;
+  border-top: 1px solid $border-color;
+  font-size: 12px;
+  color: $text-gray;
+
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+// Help Panel
+.help-panel {
+  padding: 16px 20px;
+  background: #fff3e0;
+  border-top: 1px solid #ffb74d;
+
+  h4 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    color: #e65100;
+  }
+
+  li {
+    margin: 4px 0;
+  }
+
+  kbd {
+    padding: 2px 6px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 12px;
+  }
+}
+
+// Modal
+.formula-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+
+  .modal-content {
+    background: #fff;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid $border-color;
+
+      h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .close-btn {
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: #f5f5f5;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+
+        &:hover {
+          background: #e0e0e0;
+        }
+      }
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      max-height: 60vh;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 12px;
+      padding: 16px 20px;
+      border-top: 1px solid $border-color;
+      justify-content: flex-end;
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+
+        &.btn-secondary {
+          background: #f5f5f5;
+          color: #333;
+
+          &:hover {
+            background: #e0e0e0;
+          }
+        }
+
+        &.btn-primary {
+          background: $primary-color;
+          color: #fff;
+
+          &:hover {
+            background: $primary-hover;
+          }
+        }
+      }
+    }
+  }
+}
+
+// MathLive Editor
+.mathlive-editor,
+.mathlive-modal-editor {
+  width: 100%;
+  min-height: 80px;
+  font-size: 26px;
+  padding: 15px;
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .formula-toolbar,
+  .toolbar {
+    padding: 8px;
+
+    .toolbar-btn {
+      padding: 6px 10px;
+      font-size: 13px;
+
+      .text {
+        display: none;
+      }
+    }
+  }
+
+  .format-toolbar {
+    padding: 6px 8px;
+  }
+
+  .math-editor,
+  .mixed-editor {
+    padding: 15px;
+    font-size: 15px;
+  }
+
+  .formula-modal .modal-content {
+    width: 95%;
+  }
+
+  .mathlive-editor,
+  .mathlive-modal-editor {
+    font-size: 20px;
+    padding: 10px;
+  }
+}
